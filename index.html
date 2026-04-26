@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+          Weather App
+        </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width-device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+        <link rel="icon" href="favicon-32x32.png" type="image/png">
+    </head>
+    <body>
+        <script src="script.js"></script>
+        <main>
+
+            <section class="navbar">
+                <div class="leftAlign"><img src="logo.svg" alt="logo"></div>
+                <div class="rightAlign">
+                <button id="unitBtn"><i class="fa-solid fa-gear"></i>Units<i class="fa-solid fa-chevron-down"></i></button>
+
+            <div id="unitPanel" class="hidden">
+                <div class="switch" id="switchImperial">Switch to Imperial</div>
+                
+                    
+                 <p class="title">Temperature</p>
+                 <div class="option" data-type="temp" data-value="c">Celsius (°C)<span class="check">✓</span></div>
+                 <div class="option" data-type="temp" data-value="f">Fahrenheit (°F)<span class="check hidden">✓</span></div>
+
+                 <p class="title">Wind Speed</p>
+                 <div class="option" data-type="wind" data-value="km/h">km/h<span class="check">✓</span></div>
+                 <div class="option" data-type="wind" data-value="mph" >mph<span class="check hidden">✓</span></div>
+
+                 <p class="title">Precipitation</p>
+                 <div class="option" data-type="rain" data-value="mm">Millimeters (mm)<span class="check">✓</span></div>
+                 <div class="option" data-type="rain" data-value="in">Inches (in)<span class="check hidden">✓</span></div>
+
+            </div>
+            </div>
+            </section>
+            
+            <section class="mySection">
+            <div class="nav1">
+                <p>How's the sky looking today ?</p>
+            </div>
+
+            <div class="nav2">
+                <input type="text" id="myCity" placeholder="Search for place..." > 
+                <button class="btn" onclick="Search()" type="button">
+               Search
+            </button>
+                 <p id="err"></p></div>
+            </section>
+
+            <section class="content" id="mysection">
+
+              <div class="firstside">
+                <div class="view">
+                <div class="para"><h3 id="areaCity"></h3>
+                     <p id="myTime"></p></div>
+                     <div class="pageImg"><img src="icon-sunny.webp" alt="sunny"> <span class="degree" id="Tempe"></span></div>
+              </div>
+
+              <div class="Temperature">
+                <div class="temp"><p>Feel Like</p>
+                     <p id="FeelsLike" class="tempPart"></p></div>
+                <div  class="temp"><p>Humidity</p>
+                     <p id="Humidity"  class="tempPart"></p></div>
+                <div  class="temp"><p>Wind</p>
+                     <p id="Wind"  class="tempPart"></p></div>
+                <div  class="temp"><p>Precipitation</p> 
+                     <p id="Precipitation"  class="tempPart"></p></div>
+              </div>
+
+              <div class="TempTime">
+                <h3>Daliy forecast</h3>
+                <div id="myDays"></div>
+            </div>
+            </div>
+
+            <div class="secondside">
+                 <div class="header"><h3>Hourly forecast</h3> <select id="daySelector" class="week"></select> </div>
+                 <div id="Hourly"></div>
+            </div>
+
+            </section>
+
+        </main>
+    </body>
+</html>
