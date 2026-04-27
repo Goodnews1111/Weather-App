@@ -11,13 +11,12 @@
         <link rel="icon" href="favicon-32x32.png" type="image/png">
     </head>
     <body>
-        <script src="script.js"></script>
         <main>
 
             <section class="navbar">
                 <div class="leftAlign"><img src="logo.svg" alt="logo"></div>
                 <div class="rightAlign">
-                <button id="unitBtn"><i class="fa-solid fa-gear"></i>Units<i class="fa-solid fa-chevron-down"></i></button>
+                <button id="unitBtn"><i class="fa-solid fa-gear"></i>  <p>Units</p>  <i class="fa-solid fa-chevron-down"></i></button>
 
             <div id="unitPanel" class="hidden">
                 <div class="switch" id="switchImperial">Switch to Imperial</div>
@@ -45,10 +44,13 @@
             </div>
 
             <div class="nav2">
-                <input type="text" id="myCity" placeholder="Search for place..." > 
+                <div class="inputProperty">
+                <div class="search-wrapper">
+                <input type="text" id="myCity"> 
+                <span class="searchIcon"><img src="search icon.png" alt="search icon"><p>Search for a place...</p></span></div>
                 <button class="btn" onclick="Search()" type="button">
                Search
-            </button>
+            </button></div>
                  <p id="err"></p></div>
             </section>
 
@@ -86,5 +88,6 @@
             </section>
 
         </main>
+        <script src="script.js" defer></script>
     </body>
 </html>

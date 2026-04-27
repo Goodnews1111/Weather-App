@@ -1,4 +1,5 @@
- async function Search() {
+async function Search() {
+
     const city = document.getElementById("myCity").value;
     const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
 
@@ -30,9 +31,9 @@
         document.getElementById("err").innerHTML =`
         <div class="myError">
              No data found!!.</div>`;
-
-        document.getElementById("mysection").style.display = "none";
+        document.getElementById("mysection").style.display = "none" 
     }
+    
 
     const lat = geoData.results[0].latitude;
     const lon = geoData.results[0].longitude;
@@ -269,7 +270,7 @@ const formattedDay = dayName.toLocaleDateString("en-US", {weekday : "short"});
     <div class="day-item">
       <span class="spa1">${formattedDay}</span>
       <img src="${Icon}" class="icon">
-      <span class="spa3"><p>${convertTemp(maxTemps[i])}°</p> <p>${convertTemp(minTemps[i])}°</p></span>
+      <span class="spa3"><p>${convertTemp(maxTemps[i])}°${tempUnit.toUpperCase()}</p> <p>${convertTemp(minTemps[i])}°${tempUnit.toUpperCase()}</p></span>
     </div>
     `;
 }
@@ -290,8 +291,9 @@ for (let i = 0; i < days.length; i++) {
         weekday: "long"
     });
 
-    option += `<option value="${days[i]}">${dayID}</option>`
+    option += `<option  class= "dayOption" value="${days[i]}">${dayID}</option>`
 }
+
 select.innerHTML = option;
 
 //Unit Dropdown
@@ -308,8 +310,23 @@ document.addEventListener("click", (e) => {
     panel.classList.add("hidden");
   }
 });
+
+document.getElementById("mysection").style.display = "flex"
 }
 
-document.getElementById("mysection").style.display = "none"
+const clickInput = document.getElementById("myCity");
+const fake = document.querySelector(".searchIcon")
+
+console.log(clickInput, fake)
+
+clickInput.addEventListener("focus", () => {
+    fake.style.display = "none";
+});
+
+clickInput.addEventListener("blur", () => {
+    if(!clickInput.value) { 
+        fake.style.display = "flex";
+    }
+});
 
 
