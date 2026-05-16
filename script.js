@@ -1,7 +1,9 @@
 async function Search() {
-
     const city = document.getElementById("myCity").value;
     const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
+    
+    document.getElementById("loader").classList.remove("hidden");
+    document.getElementById("mysection").classList.add("hidden");
 
     let geoData;
 
@@ -21,7 +23,7 @@ async function Search() {
             Unable to fetch data. Check your connection!!
         </div>`;
 
-        document.getElementById("mysection").style.display = "none";
+        document.getElementById("loader").classList.add("hidden");
 
         return;
     }
@@ -33,11 +35,13 @@ async function Search() {
              No data found!!.</div>`;
         document.getElementById("mysection").style.display = "none" 
     }
-    
 
     const lat = geoData.results[0].latitude;
     const lon = geoData.results[0].longitude;
     const location = geoData.results[0];
+
+    updateMap(lat, lon);
+    updateApp (lat, lon);
 
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relativehumidity_2m,weathercode,apparent_temperature,temperature_2m,precipitation&daily=temperature_2m_max,weathercode,temperature_2m_min`;
     const weatherRes = await fetch(weatherUrl);
@@ -228,7 +232,7 @@ document.getElementById("daySelector").addEventListener("change", function () {
         return "icon-rain.webp";
     }
     else if (code >= 95 && code <= 99) {
-        return "icon-storm.webp"
+        return "icon-storm.webp";
     }
     else { 
         return "icon-partly-cloudy.webp" ;
@@ -310,14 +314,12 @@ document.addEventListener("click", (e) => {
     panel.classList.add("hidden");
   }
 });
-
-document.getElementById("mysection").style.display = "flex"
+document.getElementById("loader").classList.add("hidden");
+document.getElementById("mysection").classList.remove("hidden");
 }
 
 const clickInput = document.getElementById("myCity");
-const fake = document.querySelector(".searchIcon")
-
-console.log(clickInput, fake)
+const fake = document.querySelector(".searchIcon");
 
 clickInput.addEventListener("focus", () => {
     fake.style.display = "none";
@@ -328,5 +330,98 @@ clickInput.addEventListener("blur", () => {
         fake.style.display = "flex";
     }
 });
+
+
+//Map Function
+
+let map;
+let marker;
+
+ function initmap() {
+     map = L.map("map").setView([9.0820, 8.6753], 6);
+           L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+map.on("click", function(e) {
+    const lat = e.latlng.lat;
+    const lon = e.latlng.lng;
+
+    updateMap(lat,lon);
+    updateApp(lat,lon);
+    document.getElementById()
+})
+
+ }
+    initmap(); 
+
+const toggleMapBtn = document.getElementById("toggleMapBtn");
+const mapSection = document.getElementById("map");
+let mapOpen = false;
+
+function toggleMap() {
+    mapOpen = !mapOpen;
+
+    if (mapOpen) {
+        mapSection.style.display = "block";
+        toggleMapBtn.textContent = "Hide Map";
+        if (map) {
+            map.invalidateSize();
+        }
+    } else {
+        mapSection.style.display = "none";
+        toggleMapBtn.textContent = "Show Map";
+    }
+}
+
+toggleMapBtn.addEventListener("click", toggleMap);
+
+    function updateMap(lat, lon) {
+
+        if (!map) return;
+
+         map.setView([lat, lon], 10);
+
+         if(marker) {
+            marker.remove()
+         }
+
+        marker = L.marker([lat, lon]).addTo(map);
+}
+async function getlocationName(lat, lon) {
+      const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      return data.address;
+}
+
+async function updateApp (lat, lon){
+
+    document.getElementById("loader").classList.remove("hidden");
+ 
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relativehumidity_2m,weathercode,apparent_temperature,temperature_2m,precipitation&daily=temperature_2m_max,weathercode,temperature_2m_min`;
+    const weatherRes = await fetch(weatherUrl);
+    const weatherData = await weatherRes.json();
+    const location = await getlocationName(lat, lon);
+
+    const name = location.city;
+    const country = location.country;
+
+    updateCurrentUI(`${name}, ${country}`);
+
+    document.getElementById("areaCity").textContent = weatherData.current_weather.temperature + "°";
+    document.getElementById("Humidity").textContent =  weatherData.hourly.relativehumidity_2m[0]; + "%";
+    document.getElementById("FeelsLike").textContent = `${convertTemp(weatherData.hourly.apparent_temperature[0])}°${tempUnit.toUpperCase()}`;
+    document.getElementById("Precipitation").textContent =`${convertRain(weatherData.hourly.precipitation[0])} ${rainUnit}`;
+    document.getElementById("Wind").textContent = `${convertWind(weatherData.current_weather.windspeed)} ${windUnit}`;
+
+    showDaily();
+    showHourly();
+
+    document.getElementById("loader").classList.add("hidden");
+    document.getElementById("mysection").classList.remove("hidden");
+}
+
 
 
