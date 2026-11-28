@@ -361,7 +361,7 @@ let mapOpen = false;
 
 function toggleMap() {
     mapOpen = !mapOpen;
-
+    
     if (mapOpen) {
         mapSection.style.display = "block";
         toggleMapBtn.textContent = "Hide Map";
